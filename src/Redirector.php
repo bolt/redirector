@@ -20,7 +20,13 @@ class Redirector
         $redirectKey = current(array_intersect($locations, array_keys($redirects)));
 
         if ($redirectKey) {
-            return $redirects[$redirectKey];
+            $redirect = $redirects[$redirectKey];
+
+            if ('' === $redirect) {
+                return '/';
+            }
+
+            return $redirect;
         }
 
         return null;
